@@ -58,12 +58,13 @@ Read a spatial polygon file and generate a grid of points"><meta property="og:im
 <span>  layer <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  crs <span class="op">=</span> <span class="fl">32617</span>,</span>
 <span>  crs_input <span class="op">=</span> <span class="fl">4326</span>,</span>
-<span>  export <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  export <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  id_col <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">read_sav_csv</span><span class="op">(</span><span class="va">file_path</span>, crs <span class="op">=</span> <span class="fl">32617</span>, crs_input <span class="op">=</span> <span class="fl">4326</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu">read_sav_csv</span><span class="op">(</span><span class="va">file_path</span>, crs <span class="op">=</span> <span class="fl">32617</span>, crs_input <span class="op">=</span> <span class="fl">4326</span>, id_col <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">read_sav_pts</span><span class="op">(</span><span class="va">file_path</span>, crs <span class="op">=</span> <span class="fl">32617</span><span class="op">)</span></span>
+<span><span class="fu">read_sav_pts</span><span class="op">(</span><span class="va">file_path</span>, crs <span class="op">=</span> <span class="fl">32617</span>, id_col <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">read_sav_aoi</span><span class="op">(</span><span class="va">file_path</span>, spacing <span class="op">=</span> <span class="fl">500</span>, crs <span class="op">=</span> <span class="fl">32617</span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -98,6 +99,16 @@ of the output data (see <code><a href="https://r-spatial.github.io/sf/reference/
 Optional. Folder path to export outputs as .gpkg.</p></dd>
 
 
+<dt id="arg-id-col">id_col<a class="anchor" aria-label="anchor" href="#arg-id-col"></a></dt>
+<dd><p><code>character</code><br>
+Optional. Name of a column of a point file (CSV or spatial) to keep as the
+points' identifier, such as a site or station, for joining the results back
+to other tables. The column is kept as text. A name that SAVM uses for a
+column it creates (<code>id_point</code>, <code>outsider</code>, <code>weighted_fetch_km</code>,
+<code>longitude_epsg4326</code>, <code>latitude_epsg4326</code>) gets the suffix <code>_input</code>.
+Ignored for an area of interest. Default is <code>NULL</code>, no identifier.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Further arguments passed on to <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">utils::read.csv()</a></code>.</p></dd>
 
@@ -106,7 +117,8 @@ Optional. Folder path to export outputs as .gpkg.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A list with <code>points</code> (sf object) and <code>polygon</code> (sf object).</p>
 <p>An sf object with required and optional columns.</p>
-<p><code>sf</code><br> An sf object with required and optional columns.</p>
+<p><code>sf</code><br> An sf object with required and optional columns, and
+the identifier column when <code>id_col</code> is given.</p>
 <p>A list with the original polygon and a grid of points.</p>
     </div>
 
@@ -126,7 +138,7 @@ Optional. Folder path to export outputs as .gpkg.</p></dd>
 <span class="r-in"><span><span class="op">)</span>, <span class="va">temp_csv</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu">read_sav</span><span class="op">(</span><span class="va">temp_csv</span>, crs <span class="op">=</span> <span class="fl">32617</span>, crs_input <span class="op">=</span> <span class="fl">4326</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Determining file type and processing: /tmp/Rtmpioldr8/file207d58576e50.csv</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Determining file type and processing: /tmp/RtmpKnOpQh/file1d766efe351c.csv</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> csv detected</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Retained columns: longitude, latitude, depth_m, fetch_km, secchi, substrate.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Removed columns: None</span>
@@ -157,7 +169,7 @@ Optional. Folder path to export outputs as .gpkg.</p></dd>
 <span class="r-in"><span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_write.html" class="external-link">st_write</a></span><span class="op">(</span><span class="va">temp_poly</span>, <span class="va">temp_file</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu">read_sav</span><span class="op">(</span><span class="va">temp_file</span>, spacing <span class="op">=</span> <span class="fl">500</span>, crs <span class="op">=</span> <span class="fl">32617</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Determining file type and processing: /tmp/Rtmpioldr8/file207d6bb67ea9.gpkg</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Determining file type and processing: /tmp/RtmpKnOpQh/file1d7641c570e.gpkg</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> spatial file detected</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Transforming spatial data.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Grid of 5470 points successfully generated from AOI.</span>
@@ -208,6 +220,26 @@ Optional. Folder path to export outputs as .gpkg.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 POINT (1857187 4839264)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2 POINT (1809500 4864546)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3 POINT (1797381 4839111)</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Keep a station identifier, with its leading zeros</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html" class="external-link">write.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  station <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"001"</span>, <span class="st">"002"</span>, <span class="st">"003"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  longitude <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">82.5</span>, <span class="op">-</span><span class="fl">83.0</span>, <span class="op">-</span><span class="fl">83.2</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  latitude <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">42.5</span>, <span class="fl">42.8</span>, <span class="fl">42.6</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span>, <span class="va">temp_csv</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">read_sav_csv</span><span class="op">(</span><span class="va">temp_csv</span>, id_col <span class="op">=</span> <span class="st">"station"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Retained columns: station, longitude, latitude.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Removed columns: None</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Transforming spatial data.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 3 features and 3 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: POINT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 319519 ymin: 4706383 xmax: 376749.5 ymax: 4740545</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: WGS 84 / UTM zone 17N</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   station longitude latitude                 geometry</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     001  376749.5  4706383 POINT (376749.5 4706383)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     002  336453.0  4740545   POINT (336453 4740545)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     003  319519.0  4718743   POINT (319519 4718743)</span>
 <span class="r-in"><span><span class="co"># Example spatial points file creation (requires sf package)</span></span></span>
 <span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-spatial.github.io/sf/" class="external-link">sf</a></span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">temp_sf</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-spatial.github.io/sf/reference/sf.html" class="external-link">st_sf</a></span><span class="op">(</span></span></span>

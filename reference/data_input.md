@@ -17,12 +17,13 @@ read_sav(
   layer = NULL,
   crs = 32617,
   crs_input = 4326,
-  export = NULL
+  export = NULL,
+  id_col = NULL
 )
 
-read_sav_csv(file_path, crs = 32617, crs_input = 4326, ...)
+read_sav_csv(file_path, crs = 32617, crs_input = 4326, id_col = NULL, ...)
 
-read_sav_pts(file_path, crs = 32617)
+read_sav_pts(file_path, crs = 32617, id_col = NULL)
 
 read_sav_aoi(file_path, spacing = 500, crs = 32617)
 ```
@@ -62,6 +63,17 @@ read_sav_aoi(file_path, spacing = 500, crs = 32617)
   `character`  
   Optional. Folder path to export outputs as .gpkg.
 
+- id_col:
+
+  `character`  
+  Optional. Name of a column of a point file (CSV or spatial) to keep as
+  the points' identifier, such as a site or station, for joining the
+  results back to other tables. The column is kept as text. A name that
+  SAVM uses for a column it creates (`id_point`, `outsider`,
+  `weighted_fetch_km`, `longitude_epsg4326`, `latitude_epsg4326`) gets
+  the suffix `_input`. Ignored for an area of interest. Default is
+  `NULL`, no identifier.
+
 - ...:
 
   Further arguments passed on to
@@ -74,7 +86,8 @@ A list with `points` (sf object) and `polygon` (sf object).
 An sf object with required and optional columns.
 
 `sf`  
-An sf object with required and optional columns.
+An sf object with required and optional columns, and the identifier
+column when `id_col` is given.
 
 A list with the original polygon and a grid of points.
 
@@ -95,7 +108,7 @@ write.csv(data.frame(
 ), temp_csv, row.names = FALSE)
 
 tmp <- read_sav(temp_csv, crs = 32617, crs_input = 4326)
-#> ℹ Determining file type and processing: /tmp/Rtmpioldr8/file207d58576e50.csv
+#> ℹ Determining file type and processing: /tmp/RtmpKnOpQh/file1d766efe351c.csv
 #> ℹ csv detected
 #> ℹ Retained columns: longitude, latitude, depth_m, fetch_km, secchi, substrate.
 #> Removed columns: None
@@ -126,7 +139,7 @@ temp_file <- tempfile(fileext = ".gpkg")
 st_write(temp_poly, temp_file, quiet = TRUE)
 
 tmp <- read_sav(temp_file, spacing = 500, crs = 32617)
-#> ℹ Determining file type and processing: /tmp/Rtmpioldr8/file207d6bb67ea9.gpkg
+#> ℹ Determining file type and processing: /tmp/RtmpKnOpQh/file1d7641c570e.gpkg
 #> ℹ spatial file detected
 #> ℹ Transforming spatial data.
 #> ✔ Grid of 5470 points successfully generated from AOI.
@@ -177,6 +190,26 @@ read_sav_csv(temp_csv, crs = 32614, crs_input = 4326)
 #> 1 POINT (1857187 4839264)
 #> 2 POINT (1809500 4864546)
 #> 3 POINT (1797381 4839111)
+
+# Keep a station identifier, with its leading zeros
+write.csv(data.frame(
+  station = c("001", "002", "003"),
+  longitude = c(-82.5, -83.0, -83.2),
+  latitude = c(42.5, 42.8, 42.6)
+), temp_csv, row.names = FALSE)
+read_sav_csv(temp_csv, id_col = "station")
+#> ℹ Retained columns: station, longitude, latitude.
+#> Removed columns: None
+#> ℹ Transforming spatial data.
+#> Simple feature collection with 3 features and 3 fields
+#> Geometry type: POINT
+#> Dimension:     XY
+#> Bounding box:  xmin: 319519 ymin: 4706383 xmax: 376749.5 ymax: 4740545
+#> Projected CRS: WGS 84 / UTM zone 17N
+#>   station longitude latitude                 geometry
+#> 1     001  376749.5  4706383 POINT (376749.5 4706383)
+#> 2     002  336453.0  4740545   POINT (336453 4740545)
+#> 3     003  319519.0  4718743   POINT (319519 4718743)
 # Example spatial points file creation (requires sf package)
 library(sf)
 temp_sf <- st_sf(
