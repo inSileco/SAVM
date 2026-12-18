@@ -13,6 +13,10 @@
 - The fetch calculation page of the app offers two CSV downloads once
   fetch is calculated: the mean fetch per point, and the fetch for each
   bearing of each point in the water (FishEcologyScience/SAVM#16).
+- On the fetch calculation and model application pages of the app,
+  clicking a point on the map selects its row in the table, and
+  selecting a row circles its point on the map. The model results table
+  now shows the identifier columns first (FishEcologyScience/SAVM#24).
 - [`read_sav()`](../reference/data_input.md) now passes `crs_input` on
   to [`read_sav_csv()`](../reference/data_input.md), so the Input CRS
   chosen in the app applies to CSV files; they were always read as
