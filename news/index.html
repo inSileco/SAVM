@@ -41,6 +41,8 @@
 <ul><li>
 <code><a href="../reference/data_input.html">read_sav()</a></code>, <code><a href="../reference/data_input.html">read_sav_csv()</a></code>, and <code><a href="../reference/data_input.html">read_sav_pts()</a></code> gain argument <code>id_col</code> to keep a column of the input points, such as a site or station, as their identifier (FishEcologyScience/SAVM#23).</li>
 <li>The app lets users choose an identifier column when they upload point data; it comes first in the Data Explorer and in every export (FishEcologyScience/SAVM#23).</li>
+<li>
+<code><a href="../reference/data_input.html">read_sav()</a></code> now passes <code>crs_input</code> on to <code><a href="../reference/data_input.html">read_sav_csv()</a></code>, so the Input CRS chosen in the app applies to CSV files; they were always read as EPSG:4326.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="savm-011">SAVM 0.1.1<a class="anchor" aria-label="anchor" href="#savm-011"></a></h2>
