@@ -628,6 +628,7 @@ mod_fetch_calc_server <- function(id, app_data, app_session) {
           stroke = FALSE,
           fillOpacity = 0.9,
           label = ~fetch_label,
+          layerId = ~id_point,
           group = "Points"
         ) |>
         leaflet::addLayersControl(
@@ -649,6 +650,7 @@ mod_fetch_calc_server <- function(id, app_data, app_session) {
 
       DT::datatable(
         fetch_data,
+        selection = "single",
         options = list(
           pageLength = 10,
           dom = "ftip",
@@ -657,6 +659,18 @@ mod_fetch_calc_server <- function(id, app_data, app_session) {
         class = "cell-border stripe"
       )
     })
+
+    # Link the points of the map to the rows of the table
+    link_map_table(
+      input,
+      session,
+      map_id = "fetch_map",
+      table_id = "fetch_table",
+      points = reactive({
+        req(values$fetch_results)
+        sf::st_transform(values$fetch_results$mean_fetch, 4326)
+      })
+    )
 
     # Fetch downloads
     output$download_fetch_mean <- downloadHandler(
