@@ -281,7 +281,11 @@ mod_fetch_calc_server <- function(id, app_data, app_session) {
         session,
         "polygon_library",
         choices = polygon_choices,
-        selected = if (length(polygon_choices) > 0) polygon_choices[1] else NULL
+        selected = if (length(polygon_choices) > 0) {
+          unname(polygon_choices[1])
+        } else {
+          NULL
+        }
       )
     })
 

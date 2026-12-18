@@ -4,8 +4,8 @@
 #' one row per point, in the order of `points()`:
 #' * clicking a point on the map selects its row in the table and shows the
 #'   page that holds it;
-#' * selecting a row in the table circles its point on the map and pans the
-#'   map to it when it is out of view.
+#' * selecting a row in the table circles its point on the map and centers the
+#'   map on it.
 #'
 #' The markers of the map must have `layerId = ~id_point`, and the table must
 #' use single row selection. Call it once in the server function of a module.
@@ -52,7 +52,8 @@ link_map_table <- function(
       req(length(row) == 1)
 
       pt <- points()[row, ]
-      xy <- sf::st_coordinates(pt)
+      # Unnamed, or leaflet receives a JSON object instead of coordinates
+      xy <- unname(sf::st_coordinates(pt)[1, ])
       leaflet::addCircleMarkers(
         map_proxy,
         data = pt,
@@ -64,21 +65,14 @@ link_map_table <- function(
         options = leaflet::pathOptions(interactive = FALSE)
       )
 
-      bounds <- input[[paste0(map_id, "_bounds")]]
-      in_view <- !is.null(bounds) &&
-        xy[1, "X"] >= bounds$west &&
-        xy[1, "X"] <= bounds$east &&
-        xy[1, "Y"] >= bounds$south &&
-        xy[1, "Y"] <= bounds$north
-      if (!in_view) {
-        zoom <- input[[paste0(map_id, "_zoom")]]
-        leaflet::setView(
-          map_proxy,
-          lng = xy[1, "X"],
-          lat = xy[1, "Y"],
-          zoom = if (is.null(zoom)) 12 else zoom
-        )
-      }
+      # Center the map on the point, at the current zoom
+      zoom <- input[[paste0(map_id, "_zoom")]]
+      leaflet::setView(
+        map_proxy,
+        lng = xy[1],
+        lat = xy[2],
+        zoom = if (is.null(zoom)) 12 else zoom
+      )
     },
     ignoreNULL = FALSE
   )
