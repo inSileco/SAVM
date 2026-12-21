@@ -47,6 +47,10 @@
   Quarto template, `inst/report/scenario_report.qmd`, with its style in
   `inst/report/_style.typ`; it needs Quarto, which converts it to PDF
   through Typst (FishEcologyScience/SAVM#18).
+- The Help and Welcome pages of the app document the identifier column,
+  the fetch download, the linked maps and tables, the column
+  descriptions, the downloads, the scenarios and their report, and
+  running the app locally.
 - [`read_sav()`](../reference/data_input.md) now passes `crs_input` on
   to [`read_sav_csv()`](../reference/data_input.md), so the Input CRS
   chosen in the app applies to CSV files; they were always read as
