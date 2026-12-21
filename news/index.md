@@ -17,6 +17,11 @@
   clicking a point on the map selects its row in the table, and
   selecting a row circles its point on the map. The model results table
   now shows the identifier columns first (FishEcologyScience/SAVM#24).
+- The deployed app can record anonymous usage events (sessions, fetch,
+  depth, and model runs, and downloads) in a Google Sheet; tracking is
+  off unless the `production` configuration is active and
+  `SAVM_TRACKING_URL` is set. See `inst/tracking/README.md`
+  (FishEcologyScience/SAVM#17).
 - [`read_sav()`](../reference/data_input.md) now passes `crs_input` on
   to [`read_sav_csv()`](../reference/data_input.md), so the Input CRS
   chosen in the app applies to CSV files; they were always read as

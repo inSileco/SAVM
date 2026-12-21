@@ -108,7 +108,7 @@ write.csv(data.frame(
 ), temp_csv, row.names = FALSE)
 
 tmp <- read_sav(temp_csv, crs = 32617, crs_input = 4326)
-#> ℹ Determining file type and processing: /tmp/RtmpggzXRO/file1ddf229727aa.csv
+#> ℹ Determining file type and processing: /tmp/RtmpP9piTE/file1ccf59e09920.csv
 #> ℹ csv detected
 #> ℹ Retained columns: longitude, latitude, depth_m, fetch_km, secchi, substrate.
 #> Removed columns: None
@@ -139,7 +139,7 @@ temp_file <- tempfile(fileext = ".gpkg")
 st_write(temp_poly, temp_file, quiet = TRUE)
 
 tmp <- read_sav(temp_file, spacing = 500, crs = 32617)
-#> ℹ Determining file type and processing: /tmp/RtmpggzXRO/file1ddf5a495719.gpkg
+#> ℹ Determining file type and processing: /tmp/RtmpP9piTE/file1ccf66e0cda4.gpkg
 #> ℹ spatial file detected
 #> ℹ Transforming spatial data.
 #> ✔ Grid of 5470 points successfully generated from AOI.
