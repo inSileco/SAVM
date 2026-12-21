@@ -10,9 +10,18 @@
 - The app lets users choose an identifier column when they upload point
   data; it comes first in the Data Explorer and in every export
   (FishEcologyScience/SAVM#23).
-- The fetch calculation page of the app offers two CSV downloads once
-  fetch is calculated: the mean fetch per point, and the fetch for each
-  bearing of each point in the water (FishEcologyScience/SAVM#16).
+- The fetch calculation page of the app offers a download once fetch is
+  calculated: a ZIP archive with the mean fetch per point and the fetch
+  for each bearing of each point in the water, as CSV files
+  (FishEcologyScience/SAVM#16).
+- Every column the app creates is described in a data dictionary, shown
+  in the Data Explorer, on hover over a column name and in a “Column
+  descriptions” window opened from the table’s title bar, and included
+  in every download: as a CSV file in the zipped CSV and shapefile
+  downloads, and as a `column_descriptions` layer in the GeoPackage. The
+  results CSV download is now a ZIP archive, and the shapefile columns
+  created by the app take fixed short names, such as `sav_cv_ph` for
+  `sav_cover_post_hoc` (FishEcologyScience/SAVM#22).
 - On the fetch calculation and model application pages of the app,
   clicking a point on the map selects its row in the table, and
   selecting a row circles its point on the map. The model results table
